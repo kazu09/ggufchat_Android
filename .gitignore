@@ -33,3 +33,10 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# GGUF Model Files
+*.gguf
+
+# Native Build Artifacts
+**/.cxx/
+**/build/
