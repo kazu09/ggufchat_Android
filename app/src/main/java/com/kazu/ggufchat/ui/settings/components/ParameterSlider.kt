@@ -11,7 +11,9 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.kazu.ggufchat.R
 
 @Composable
 fun ParameterSlider(
@@ -50,6 +52,21 @@ fun ParameterSlider(
             valueRange = valueRange,
             steps = steps,
             modifier = Modifier.fillMaxWidth()
+        )
+    }
+}
+
+@androidx.compose.ui.tooling.preview.Preview(showBackground = true)
+@Composable
+fun ParameterSliderPreview() {
+    com.kazu.ggufchat.ui.theme.GgufchatTheme {
+        ParameterSlider(
+            title = "Temperature",
+            description = stringResource(R.string.settings_temp_desc),
+            valueDisplay = "0.70",
+            value = 0.7f,
+            valueRange = 0.0f..2.0f,
+            onValueChange = {}
         )
     }
 }

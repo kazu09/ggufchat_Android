@@ -6,6 +6,8 @@ data class ModelsUiState(
     val models: List<ModelInfo> = ModelInfo.DEFAULT_CATALOG,
     val selectedModelId: String = "gemma-3-270m",
     val loadedModelId: String? = null,
+    val isLoadingModel: Boolean = false,
+    val loadingModelId: String? = null,
     val availableStorageGb: Float = 42.5f,
     val totalStorageGb: Float = 128.0f,
     val availableRamGb: Float = 3.8f,

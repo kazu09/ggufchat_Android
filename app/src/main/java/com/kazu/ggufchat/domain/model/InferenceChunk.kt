@@ -1,12 +1,16 @@
 package com.kazu.ggufchat.domain.model
 
-/**
- * 推論のストリーミング結果表現
- */
+/** 終了トークンを除く生成結果。速度は最初のトークンから最後までの平均。 */
+data class InferenceMetrics(
+    val timeToFirstTokenMs: Long,
+    val tokensPerSecond: Float?,
+    val generatedTokenCount: Int,
+    val processPeakMemoryKiB: Long? = null
+)
+
+/** 表示用の差分。完了時には空文字列と最終計測値を通知する。 */
 data class InferenceChunk(
-    val tokenText: String,               // 生成されたテキスト（トークン）
-    val isCompleted: Boolean = false,    // 生成完了フラグ
-    val timeToFirstTokenMs: Long = 0L,  // 初回トークン生成時間 (TTFT)
-    val tokensPerSecond: Float = 0f,     // 生成速度 (tokens/sec)
-    val totalTokens: Int = 0             // 累計生成トークン数
+    val textChunk: String,
+    val metrics: InferenceMetrics?,
+    val isCompleted: Boolean = false
 )

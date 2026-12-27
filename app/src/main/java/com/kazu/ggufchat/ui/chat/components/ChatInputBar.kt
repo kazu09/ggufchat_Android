@@ -16,11 +16,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.unit.dp
+
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
+import com.kazu.ggufchat.R
 
 @Composable
 fun ChatInputBar(
     isGenerating: Boolean,
+    isModelLoaded: Boolean = true,
     onSendMessage: (String) -> Unit,
     onStopGeneration: () -> Unit,
     modifier: Modifier = Modifier
@@ -36,10 +43,23 @@ fun ChatInputBar(
         OutlinedTextField(
             value = text,
             onValueChange = { text = it },
-            placeholder = { Text("メッセージを入力...") },
+            placeholder = {
+                if (!isModelLoaded) {
+                    Text(
+                        text = stringResource(id = R.string.chat_input_select_model_hint),
+                        fontSize = 10.sp,
+                    )
+
+                } else {
+                    Text(
+                        text = stringResource(id = R.string.chat_input_placeholder),
+                        fontSize = 13.sp
+                    )
+                }
+            },
             modifier = Modifier.weight(1f),
             shape = RoundedCornerShape(24.dp),
-            enabled = !isGenerating
+            enabled = !isGenerating && isModelLoaded
         )
 
         if (isGenerating) {
@@ -48,7 +68,7 @@ fun ChatInputBar(
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                 modifier = Modifier.padding(start = 8.dp)
             ) {
-                Text("停止")
+                Text(stringResource(id = R.string.chat_btn_stop))
             }
         } else {
             Button(
@@ -58,11 +78,31 @@ fun ChatInputBar(
                         text = ""
                     }
                 },
-                enabled = text.isNotBlank(),
+                enabled = text.isNotBlank() && isModelLoaded,
                 modifier = Modifier.padding(start = 8.dp)
             ) {
-                Text("送信")
+                Text(stringResource(id = R.string.chat_btn_send))
             }
+        }
+    }
+}
+
+@androidx.compose.ui.tooling.preview.Preview(showBackground = true)
+@Composable
+fun ChatInputBarPreview() {
+    com.kazu.ggufchat.ui.theme.GgufchatTheme {
+        androidx.compose.foundation.layout.Column {
+            ChatInputBar(
+                isGenerating = false,
+                isModelLoaded = false,
+                onSendMessage = {},
+                onStopGeneration = {}
+            )
+            ChatInputBar(
+                isGenerating = true,
+                onSendMessage = {},
+                onStopGeneration = {}
+            )
         }
     }
 }

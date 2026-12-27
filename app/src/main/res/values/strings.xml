@@ -1,3 +1,51 @@
 <resources>
     <string name="app_name">ggufchat</string>
+
+    <!-- ナビゲーション タブ -->
+    <string name="nav_chat">チャット</string>
+    <string name="nav_models">モデル</string>
+    <string name="nav_settings">設定</string>
+
+    <!-- チャット画面 -->
+    <string name="chat_app_title">ggufchat</string>
+    <string name="chat_model_in_use_prefix">使用中: %1$s</string>
+    <string name="chat_model_unloaded">未ロード</string>
+    <string name="chat_input_placeholder">メッセージを入力...</string>
+    <string name="chat_input_select_model_hint">モデルタブでモデルを選択してください</string>
+    <string name="chat_btn_send">送信</string>
+    <string name="chat_btn_stop">停止</string>
+    <string name="chat_init_ai_message">こんにちは！オンデバイス AI チャットへようこそ。\nGGUFモデルを使用したプライベートな会話が可能です。\n注意：このチャットではAIは過去の履歴を見ていません。</string>
+
+    <!-- モデル選択画面 & コンポーネント -->
+    <string name="models_title">モデル選択 &amp; リソース</string>
+    <string name="models_list_header">GGUFモデル一覧</string>
+    <string name="models_btn_use_this">このモデルを使用する</string>
+    <string name="models_btn_unload">アンロード</string>
+    <string name="models_status_in_use">使用中 (ロード完了)</string>
+    <string name="models_status_assets_synced">Assets同期済み</string>
+    <string name="models_status_loading">読み込み中...</string>
+    <string name="models_overlay_loading_title">モデルを読み込んでいます...</string>
+    <string name="models_overlay_loading_subtitle">しばらくお待ちください</string>
+    <string name="models_toast_load_failed">モデルを読み込めませんでした</string>
+    <string name="models_storage_title">ストレージ &amp; RAM</string>
+    <string name="models_storage_label">ストレージ</string>
+    <string name="models_ram_label">RAM (メモリ)</string>
+    <string name="models_storage_format">空き容量: %1$.1f GB / %2$.1f GB</string>
+    <string name="models_ram_format">利用可能: %1$.1f GB / %2$.1f GB</string>
+
+    <!-- 推論設定画面 -->
+    <string name="settings_title">推論設定 &amp; パフォーマンス</string>
+    <string name="settings_reset_btn">初期値に戻す</string>
+    <string name="settings_temp_title">Temperature (温度 / 創造性)</string>
+    <string name="settings_temp_desc">高くすると、同じ質問でも表現が変わりやすくなります。高すぎると文章が不自然になることがあります。</string>
+    <string name="settings_top_p_title">Top-P (累積確率サンプリング)</string>
+    <string name="settings_top_p_desc">高くすると、出現確率の低い候補も残りやすくなり、表現の幅が広がります。</string>
+    <string name="settings_top_k_title">Top-K (候補数制限)</string>
+    <string name="settings_top_k_desc">数を増やすと、次の言葉を選ぶ候補が増えます。たとえば、10なら確率の高い順に最大10個、40なら最大40個です。</string>
+    <string name="settings_context_size_title">Context Size (文脈トークン数)</string>
+    <string name="settings_context_size_desc">増やすと、1回の入力と応答を合わせて扱える文章が長くなります。その分、メモリを多く使います。</string>
+    <string name="settings_max_tokens_title">Max Tokens (最大生成トークン数)</string>
+    <string name="settings_max_tokens_desc">増やすと、より長い回答を生成できます。ただし、入力と応答の合計がコンテキスト長に達すると終了します。</string>
+    <string name="settings_threads_title">CPU Thread Count (使用CPUスレッド数)</string>
+    <string name="settings_threads_desc">増やすと入力処理や回答の生成が速くなる場合があります。端末によっては速度が上がらず、発熱や電池の消費が増えます。</string>
 </resources>

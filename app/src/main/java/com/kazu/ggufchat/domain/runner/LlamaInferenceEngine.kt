@@ -9,9 +9,9 @@ import kotlinx.coroutines.flow.Flow
  */
 interface LlamaInferenceEngine {
     /**
-     * GGUFモデルファイルをロード
+     * [modelPath] の GGUF ファイルを読み込む。
      */
-    suspend fun loadModel(modelPath: String, contextSize: Int = 2048): Result<Unit>
+    suspend fun loadModel(modelPath: String): Result<Unit>
 
     /**
      * モデルをアンロード（メモリ解放）
@@ -19,12 +19,13 @@ interface LlamaInferenceEngine {
     suspend fun unloadModel()
 
     /**
-     * 現在ロードされているモデルのパスを取得
+     * このインスタンスが記録したモデルのパスを返す。JNI を直接呼び出した変更は反映されない。
      */
     fun getLoadedModelPath(): String?
 
     /**
-     * テキスト生成（ストリーミング出力）
+     * 返された [Flow] を収集すると、[prompt] を今回のユーザー発言として生成を開始する。
+     * 応答は追加分だけが順に届く。
      */
     fun generateResponse(
         prompt: String,
@@ -32,7 +33,7 @@ interface LlamaInferenceEngine {
     ): Flow<InferenceChunk>
 
     /**
-     * 生成の途中キャンセル
+     * 生成の停止を要求する。停止処理の完了は待たない。
      */
     fun stopGeneration()
 }

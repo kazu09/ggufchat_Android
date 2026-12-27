@@ -39,10 +39,10 @@ android {
         }
     }
 
-    // 既存の公式 CMakeLists.txt を参照
+    // アプリ固有の JNI と llama.cpp をビルドする CMakeLists.txt を指定
     externalNativeBuild {
         cmake {
-            path("src/main/cpp/llama.cpp/CMakeLists.txt")
+            path("src/main/cpp/CMakeLists.txt")
         }
     }
 
@@ -59,6 +59,16 @@ android {
     }
     buildFeatures {
         compose = true
+    }
+    androidResources {
+        noCompress += "gguf"
+    }
+    // GGML_BACKEND_DL=ON では libggml-cpu-*.so を nativeLibraryDir から dlopen するため、
+    // .so を APK 内に置いたままにせず、インストール時に展開させる (extractNativeLibs=true 相当)
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
     }
 }
 

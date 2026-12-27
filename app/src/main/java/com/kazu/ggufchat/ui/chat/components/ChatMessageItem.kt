@@ -21,12 +21,21 @@ import com.kazu.ggufchat.domain.model.ChatMessage
 import com.kazu.ggufchat.domain.model.Sender
 import com.kazu.ggufchat.ui.common.MarkdownText
 
+import androidx.compose.foundation.text.selection.SelectionContainer
+import com.kazu.ggufchat.ui.theme.custom
+
+import androidx.compose.foundation.border
+
+import androidx.compose.ui.res.stringResource
+
 @Composable
 fun ChatMessageItem(
     message: ChatMessage,
     modifier: Modifier = Modifier
 ) {
     val isUser = message.sender == Sender.USER
+    val customColors = MaterialTheme.colorScheme.custom
+    val displayText = message.textResId?.let { stringResource(id = it) } ?: message.text
 
     Row(
         modifier = modifier
@@ -37,8 +46,17 @@ fun ChatMessageItem(
         Box(
             modifier = Modifier
                 .padding(horizontal = 8.dp)
+                .then(
+                    if (!isUser) {
+                        Modifier.border(
+                            width = 1.dp,
+                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f),
+                            shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomStart = 4.dp, bottomEnd = 16.dp)
+                        )
+                    } else Modifier
+                )
                 .background(
-                    color = if (isUser) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
+                    color = if (isUser) customColors.userBubbleContainer else customColors.aiBubbleContainer,
                     shape = RoundedCornerShape(
                         topStart = 16.dp,
                         topEnd = 16.dp,
@@ -49,7 +67,12 @@ fun ChatMessageItem(
                 .padding(12.dp)
         ) {
             Column {
-                MarkdownText(text = message.text)
+                SelectionContainer {
+                    MarkdownText(
+                        text = displayText,
+                        color = if (isUser) customColors.userBubbleContent else customColors.aiBubbleContent
+                    )
+                }
 
                 // パフォーマンス指標表示 (AI生成かつ完了時)
                 if (!isUser && (message.ttftMs != null || message.tokensPerSecond != null)) {
@@ -75,6 +98,29 @@ fun ChatMessageItem(
                     }
                 }
             }
+        }
+    }
+}
+
+@androidx.compose.ui.tooling.preview.Preview(showBackground = true)
+@Composable
+fun ChatMessageItemPreview() {
+    com.kazu.ggufchat.ui.theme.GgufchatTheme {
+        androidx.compose.foundation.layout.Column(modifier = Modifier.padding(8.dp)) {
+            ChatMessageItem(
+                message = ChatMessage(
+                    sender = Sender.USER,
+                    text = "こんにちは！おすすめのAIモデルを教えてください。"
+                )
+            )
+            ChatMessageItem(
+                message = ChatMessage(
+                    sender = Sender.AI,
+                    text = "こんにちは！**Gemma 3 270M** や **LFM2.5 1.2B JP** がオンデバイス動作におすすめです。",
+                    ttftMs = 758L,
+                    tokensPerSecond = 23.5f
+                )
+            )
         }
     }
 }

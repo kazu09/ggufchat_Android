@@ -5,7 +5,7 @@ sealed interface SettingsUiEvent {
     data class UpdateTopP(val value: Float) : SettingsUiEvent
     data class UpdateTopK(val value: Int) : SettingsUiEvent
     data class UpdateContextSize(val value: Int) : SettingsUiEvent
-    data class UpdateMaxTokens(val value: Int) : SettingsUiEvent
+    data class UpdateMaxOutputTokens(val value: Int) : SettingsUiEvent
     data class UpdateThreadCount(val value: Int) : SettingsUiEvent
     object ResetToDefaults : SettingsUiEvent
 }

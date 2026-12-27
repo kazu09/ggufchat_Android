@@ -16,6 +16,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
+import androidx.compose.ui.res.stringResource
+import com.kazu.ggufchat.R
+
 @Composable
 fun StorageInfoCard(
     availableStorageGb: Float,
@@ -41,7 +44,7 @@ fun StorageInfoCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "デバイスリソース",
+                text = stringResource(id = R.string.models_storage_title),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -50,9 +53,12 @@ fun StorageInfoCard(
 
             // ストレージ
             Row {
-                Text("ストレージ使用量", style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(id = R.string.models_storage_label), style = MaterialTheme.typography.bodySmall)
                 Spacer(modifier = Modifier.weight(1f))
-                Text("${String.format("%.1f", usedStorageGb)}GB / ${totalStorageGb}GB", style = MaterialTheme.typography.bodySmall)
+                Text(
+                    stringResource(id = R.string.models_storage_format, availableStorageGb, totalStorageGb),
+                    style = MaterialTheme.typography.bodySmall
+                )
             }
             Spacer(modifier = Modifier.height(4.dp))
             LinearProgressIndicator(
@@ -64,9 +70,12 @@ fun StorageInfoCard(
 
             // RAM
             Row {
-                Text("メモリ (RAM) 使用量", style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(id = R.string.models_ram_label), style = MaterialTheme.typography.bodySmall)
                 Spacer(modifier = Modifier.weight(1f))
-                Text("${String.format("%.1f", usedRamGb)}GB / ${totalRamGb}GB", style = MaterialTheme.typography.bodySmall)
+                Text(
+                    stringResource(id = R.string.models_ram_format, availableRamGb, totalRamGb),
+                    style = MaterialTheme.typography.bodySmall
+                )
             }
             Spacer(modifier = Modifier.height(4.dp))
             LinearProgressIndicator(
@@ -74,5 +83,19 @@ fun StorageInfoCard(
                 modifier = Modifier.fillMaxWidth()
             )
         }
+    }
+}
+
+@androidx.compose.ui.tooling.preview.Preview(showBackground = true)
+@Composable
+fun StorageInfoCardPreview() {
+    com.kazu.ggufchat.ui.theme.GgufchatTheme {
+        StorageInfoCard(
+            availableStorageGb = 42.5f,
+            totalStorageGb = 128.0f,
+            availableRamGb = 3.8f,
+            totalRamGb = 8.0f,
+            modifier = Modifier.padding(16.dp)
+        )
     }
 }
