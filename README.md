@@ -1,4 +1,4 @@
-# ggfuchat_Android
+# ggufchat_Android
 
 ggufchat is an Android app that runs GGUF language models on your device using [llama.cpp](https://github.com/ggml-org/llama.cpp).
 
